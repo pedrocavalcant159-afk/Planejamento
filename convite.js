@@ -1,4 +1,4 @@
-import { loadProductPage, eventInfo, submitRsvp, mapsUrl, mapsEmbedUrl, calendarUrl, countdownParts, renderUnavailable, esc } from './lib/site.js';
+import { loadProductPage, variantInk, eventInfo, submitRsvp, mapsUrl, mapsEmbedUrl, calendarUrl, countdownParts, renderUnavailable, esc } from './lib/site.js';
 import { dateLong } from './lib/catalog.js';
 import { custom, customList } from './lib/content.js';
 import { doodle, applyDoodlePattern, tornEdge, cuttingBoard, sprig, appButtons, appIcon, sticker, roundPhoto, wavyPhoto, polaroid, coverPhoto, gallery, waveClipDefs, bill, seal, initialsOf, splitCouple, paletteHtml, pixHtml, bindPixCopy } from './lib/decor.js';
@@ -421,7 +421,7 @@ function setupIntro(model) {
 const DOODLE_INK = { 1: '#8a5530', 2: '#4b5a3a', 3: '#4f5b3e', 4: '#66754a' };
 
 async function main() {
-  const { slug, site, model, photos, error } = await loadProductPage('convite');
+  const { slug, site, model, variant, photos, error } = await loadProductPage('convite');
   app.classList.remove('loading');
   app.removeAttribute('aria-busy');
   if (!site) { document.body.classList.remove('is-locked'); renderUnavailable(app, error); return; }
@@ -436,7 +436,7 @@ async function main() {
     hasLista: Boolean(site.products?.lista),
   };
   document.title = `${ctx.t('chaTitle')} · ${couple}`;
-  applyDoodlePattern(DOODLE_INK[model], model === 2 ? .09 : .1);
+  applyDoodlePattern(variantInk(variant) || DOODLE_INK[model], model === 2 ? .09 : .1);
   app.innerHTML = waveClipDefs() + introHtml(ctx) + inviteHtml(ctx);
   bindPixCopy(app, toast);
   fxAmbient = ambient(model, { density: .8 });

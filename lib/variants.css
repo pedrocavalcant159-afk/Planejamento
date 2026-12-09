@@ -1,0 +1,85 @@
+/* Modelos de variação: usam o layout de um modelo base (data-model) com outras cores e letras (data-variant).
+   Carregar depois do CSS da página. O modelo base de cada um está em TEMPLATES (lib/catalog.js).
+   Para criar outro: copie um bloco, troque as cores e cadastre em TEMPLATES com o mesmo número. */
+
+/* ---------- 5 Bordô (layout Elegante) ---------- */
+[data-variant="5"] {
+  --bg: #fbf7f3; --surface: #fff; --paper: #fffcf9;
+  --ink: #3d1f24; --text: #5e3a40; --muted: #9a7e80; --line: #ecdfdc;
+  --accent: #7a2533; --accent-dark: #5c1a26; --accent-soft: #f6eaeb; --brand: #7a2533; --blush: #f7eeee;
+  /* convite */
+  --env-back: #5c1a26; --env-front: #742433; --env-flap: #6a1f2d; --glow: rgba(255, 225, 200, .12);
+  /* site */
+  --intro-bg: #4a1520; --intro-ink: #f1e3c6;
+}
+[data-variant="5"] .intro { background: radial-gradient(ellipse at 50% 40%, #7a2533 0%, #4a1520 75%); }
+[data-variant="5"] .intro-from { color: #ecd9b0; }
+/* Foto do topo com um véu vinho. */
+[data-variant="5"] .hero-cover img { filter: sepia(.25) saturate(.85); }
+[data-variant="5"] .hero-cover::after { background: linear-gradient(180deg, rgba(92, 26, 38, .38) 0%, rgba(92, 26, 38, .12) 40%, transparent 55%, var(--paper) 97%); }
+
+/* ---------- 6 Clássico (layout Elegante) ---------- */
+[data-variant="6"] {
+  --bg: #faf8f2; --surface: #fff; --paper: #fffdf8;
+  --ink: #1f1d1a; --text: #4a4640; --muted: #8f897e; --line: #e6e1d5;
+  --accent: #1f1d1a; --accent-dark: #000; --accent-soft: #efece4; --brand: #1f1d1a; --blush: #f4f1e9;
+  --font-display: 'Playfair Display', Georgia, serif; --display-weight: 400; --display-tracking: 3px;
+  --env-back: #d9d1bd; --env-front: #f3eee1; --env-flap: #e7e0cf; --glow: rgba(255, 245, 220, .1);
+  --intro-bg: #161513; --intro-ink: #efe6c6;
+}
+[data-variant="6"] .intro { background: radial-gradient(ellipse at 50% 40%, #2e2c28 0%, #121110 75%); }
+[data-variant="6"] .intro-from { color: #e6d39a; }
+[data-variant="6"] .env-lines { color: rgba(0, 0, 0, .18); }
+/* Foto do topo em preto e branco. */
+[data-variant="6"] .hero-cover img { filter: grayscale(1) contrast(1.1); }
+
+/* ---------- 7 Noite (layout Elegante) ---------- */
+[data-variant="7"] {
+  --bg: #f7f8fb; --surface: #fff; --paper: #fdfdff;
+  --ink: #1b2440; --text: #3d4766; --muted: #848ba3; --line: #dfe3ee;
+  --accent: #1f2d5c; --accent-dark: #151f42; --accent-soft: #e9ecf6; --brand: #1f2d5c; --blush: #eef1f8;
+  --env-back: #1b2650; --env-front: #24326a; --env-flap: #1f2c5e; --glow: rgba(220, 230, 255, .12);
+  --intro-bg: #121a3a; --intro-ink: #f0e6c4;
+}
+[data-variant="7"] .intro { background: radial-gradient(ellipse at 50% 40%, #2a3a78 0%, #121a3a 75%); }
+[data-variant="7"] .intro-from { color: #e6d39a; }
+/* Foto do topo azulada, como fim de tarde. */
+[data-variant="7"] .hero-cover img { filter: grayscale(.55) brightness(.92); }
+[data-variant="7"] .hero-cover::after { background: linear-gradient(180deg, rgba(18, 26, 58, .5) 0%, rgba(31, 45, 92, .22) 40%, transparent 58%, var(--paper) 97%); }
+
+/* ---------- 8 Azul Vintage (layout Oliva) ---------- */
+[data-variant="8"] {
+  --bg: #f6f8fb; --surface: #fdfeff; --paper: #fcfdff;
+  --ink: #23345c; --text: #44557a; --muted: #8794b0; --line: #dbe2ee;
+  --accent: #3e5f9c; --accent-dark: #2c4878; --accent-soft: #e8eef8; --brand: #5677b3; --blush: #edf2f9;
+  --wood: #34507f;
+  --env-back: #c9d5ea; --env-front: #eef3fb; --env-flap: #dde6f4; --glow: rgba(190, 205, 235, .5);
+  --wax: radial-gradient(circle at 34% 28%, #a9bfe6 0%, #5677b3 45%, #2c4878 100%); --wax-ink: #f3f7fd;
+}
+[data-variant="8"] .pix-key { background: #23345c; }
+
+/* ---------- 9 Lavanda (layout Oliva) ---------- */
+[data-variant="9"] {
+  --bg: #faf8fc; --surface: #fffdff; --paper: #fffeff;
+  --ink: #3f3450; --text: #5d5270; --muted: #9a90a8; --line: #e8e2ef;
+  --accent: #8a72b0; --accent-dark: #6c5791; --accent-soft: #f1ecf7; --brand: #9c86c0; --blush: #f4f0f8;
+  --wood: #5e4a6e;
+  --env-back: #d9cfe8; --env-front: #f5f1fa; --env-flap: #e8e0f1; --glow: rgba(215, 200, 235, .5);
+  --wax: radial-gradient(circle at 34% 28%, #cbbbe4 0%, #8a72b0 45%, #5c4880 100%); --wax-ink: #faf7fd;
+}
+[data-variant="9"] .pix-key { background: #3f3450; }
+
+/* ---------- 10 Rosé (layout Terracota) ---------- */
+[data-variant="10"] {
+  --bg: #fbf0f0; --surface: #fffafa; --paper: #fdf3f3;
+  --ink: #4d2a32; --text: #6e4750; --muted: #a98890; --line: #f0d9dc;
+  --accent: #c06c7e; --accent-dark: #9c4f61; --accent-soft: #f8e4e8; --brand: #d08a98; --blush: #f6dfe3;
+  --font-display: 'Playfair Display', Georgia, serif; --display-weight: 400; --display-tracking: 0;
+  --font-script: 'Pinyon Script', cursive; --font-hand: 'Cormorant Garamond', Georgia, serif;
+  --env-back: #c77d8c; --env-front: #e3a6b2; --env-flap: #d6919f; --glow: rgba(240, 190, 200, .55);
+  --wax: radial-gradient(circle at 34% 28%, #f2c4cd 0%, #c46f81 45%, #8e4152 100%); --wax-ink: #fde9ed;
+}
+[data-variant="10"] .btn:hover { background: var(--accent-dark); }
+/* Fotos coloridas (o Terracota deixa em preto e branco). */
+[data-variant="10"] .sticker.is-cutout img { filter: drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff) drop-shadow(0 3px 0 #fff) drop-shadow(0 -3px 0 #fff) drop-shadow(0 12px 14px rgba(0, 0, 0, .2)); }
+[data-variant="10"] .sticker.is-photo img { filter: none; }

@@ -1,4 +1,4 @@
-import { loadProductPage, eventInfo, submitRsvp, mapsUrl, mapsEmbedUrl, calendarUrl, countdownParts, renderUnavailable, esc } from './lib/site.js';
+import { loadProductPage, variantInk, variantTheme, eventInfo, submitRsvp, mapsUrl, mapsEmbedUrl, calendarUrl, countdownParts, renderUnavailable, esc } from './lib/site.js';
 import { dateLong } from './lib/catalog.js';
 import { custom, customList } from './lib/content.js';
 import { DOODLES, tornEdge, cuttingBoard, sprig, appButtons, appIcon, sticker, roundPhoto, wavyPhoto, polaroid, coverPhoto, gallery, waveClipDefs, seal, initialsOf, splitCouple, pixHtml, bindPixCopy } from './lib/decor.js';
@@ -480,7 +480,7 @@ function setupRsvp(slug, model) {
   });
 }
 
-function render({ slug, site, model, photos }) {
+function render({ slug, site, model, variant, photos }) {
   const couple = site.couple || 'Os noivos';
   const [n1, n2] = splitCouple(couple);
   const ctx = {
@@ -492,8 +492,8 @@ function render({ slug, site, model, photos }) {
   };
   ctx.hasGifts = ctx.hasLista || Boolean(custom(site, 'pixKey'));
   document.title = `${couple} · Nosso casamento`;
-  $('meta[name="theme-color"]').content = THEME[model];
-  weddingPattern(DOODLE_INK[model], model === 2 ? .09 : .1);
+  $('meta[name="theme-color"]').content = variantTheme(variant) || THEME[model];
+  weddingPattern(variantInk(variant) || DOODLE_INK[model], model === 2 ? .09 : .1);
 
   const main = `${heroHtml(ctx)}${ORDER[model].map(key => SECTIONS[key](ctx)).join('')}`;
   ctx.html = main;

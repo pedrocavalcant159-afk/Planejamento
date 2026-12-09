@@ -73,6 +73,7 @@ main { max-width: 1180px; margin: 0 auto; padding: 0 16px; }
 .sv-card:hover .sv-card-art .sv-phone, .sv-card:focus-visible .sv-card-art .sv-phone { transform: translateY(-6px) rotate(-2deg); }
 .sv-card:focus-visible { outline: 2px solid var(--olive); outline-offset: 4px; }
 .sv-badge { position: absolute; top: 10px; left: 10px; padding: 3px 10px; border-radius: 999px; background: rgba(255, 255, 255, .9); color: var(--ink); font-size: 11px; font-weight: 500; letter-spacing: 1px; text-transform: uppercase; }
+.sv-badge-new { right: 10px; left: auto; background: var(--ink); color: #fff; }
 .sv-card-type { display: block; color: var(--muted); font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; }
 .sv-card h3 { margin: 4px 0 4px; font-size: 22px; font-weight: 600; }
 .sv-card-price { color: var(--ink); font-size: 15px; font-variant-numeric: tabular-nums; }
@@ -82,6 +83,12 @@ main { max-width: 1180px; margin: 0 auto; padding: 0 16px; }
 .sv-bg-2 { background: #dfe9d0; }
 .sv-bg-3 { background: #c7ccb3; }
 .sv-bg-4 { background: #ede6d2; }
+.sv-bg-5 { background: #ecd6d6; }
+.sv-bg-6 { background: #dedad1; }
+.sv-bg-7 { background: #d6dcec; }
+.sv-bg-8 { background: #dbe5f3; }
+.sv-bg-9 { background: #e6deef; }
+.sv-bg-10 { background: #f6dde1; }
 .sv-bg-organizador { background: #e4e7d4; }
 .sv-bg-ebook { background: #f2e2dc; }
 

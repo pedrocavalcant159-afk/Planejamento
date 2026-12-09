@@ -63,7 +63,7 @@ function art(item, big = false) {
 function card(item, index) {
   const { product, model } = item;
   return `<button type="button" class="sv-card" data-cat="${model ? product : 'extra'}" data-index="${index}">
-    <div class="sv-card-art sv-bg-${model || product}">${art(item)}${model ? `<span class="sv-badge">${esc(TEMPLATES[model].name)}</span>` : ''}</div>
+    <div class="sv-card-art sv-bg-${model || product}">${art(item)}${model ? `<span class="sv-badge">${esc(TEMPLATES[model].name)}</span>${TEMPLATES[model].base ? '<span class="sv-badge sv-badge-new">Novo</span>' : ''}` : ''}</div>
     <span class="sv-card-type">${esc(INFO[product].type.split(' · ')[0])}</span>
     <h3>${esc(titleOf(item))}</h3>
     <span class="sv-card-price" data-price="${product}">${money(priceOf(product))}</span>

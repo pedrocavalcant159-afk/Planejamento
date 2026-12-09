@@ -1,4 +1,4 @@
-import { loadProductPage, eventInfo, watchReservas, reserveGift, renderUnavailable, mapsUrl, esc } from './lib/site.js';
+import { loadProductPage, variantInk, eventInfo, watchReservas, reserveGift, renderUnavailable, mapsUrl, esc } from './lib/site.js';
 import { dateLong } from './lib/catalog.js';
 import { GIFTS, GIFT_CATEGORIES } from './lib/gifts.js';
 import { custom, customList } from './lib/content.js';
@@ -522,7 +522,7 @@ $('#gift-form').addEventListener('submit', async event => {
 const DOODLE_INK = { 1: '#8a5530', 2: '#4b5a3a', 3: '#4f5b3e', 4: '#66754a' };
 
 async function start() {
-  const { slug, site, model, photos, error } = await loadProductPage('lista');
+  const { slug, site, model, variant, photos, error } = await loadProductPage('lista');
   const app = $('#app');
   if (!site) { app.classList.remove('loading'); app.removeAttribute('aria-busy'); renderUnavailable(app, error); return; }
   Object.assign(state, { slug, site, model });
@@ -536,7 +536,7 @@ async function start() {
     palette: customList(site, 'palette'),
     pixKey: custom(site, 'pixKey'),
   };
-  applyDoodlePattern(DOODLE_INK[model], model === 2 ? .09 : .1);
+  applyDoodlePattern(variantInk(variant) || DOODLE_INK[model], model === 2 ? .09 : .1);
   state.fx = ambient(model, { density: .5 });
   renderShell(ctx);
   watchReservas(slug, ids => {
