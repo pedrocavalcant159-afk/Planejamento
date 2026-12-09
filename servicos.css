@@ -89,6 +89,10 @@ main { max-width: 1180px; margin: 0 auto; padding: 0 16px; }
 .sv-bg-8 { background: #dbe5f3; }
 .sv-bg-9 { background: #e6deef; }
 .sv-bg-10 { background: #f6dde1; }
+.sv-bg-w1 { background: #e9e4dc; }
+.sv-bg-w2 { background: #f5e6e0; }
+.sv-bg-w3 { background: #ececea; }
+.sv-bg-w4 { background: #d7e9f5; }
 .sv-bg-organizador { background: #e4e7d4; }
 .sv-bg-ebook { background: #f2e2dc; }
 

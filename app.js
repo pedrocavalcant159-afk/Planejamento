@@ -615,7 +615,7 @@ function loadSiteRsvps() {
   if (!plannerSlug || siteRsvps !== null) return;
   siteRsvps = [];
   getDocs(collection(db, 'sites', plannerSlug, 'rsvps')).then(snap => {
-    siteRsvps = snap.docs.map(d => ({ id: d.id, ...d.data() })).filter(r => r.product === 'site').map(r => ({ id: r.id, name: String(r.name || '').trim(), people: Number(r.people || 0), attending: Boolean(r.attending), message: r.message || '' })).filter(r => r.name);
+    siteRsvps = snap.docs.map(d => ({ id: d.id, ...d.data() })).filter(r => r.product === 'site' || r.product === 'conviteCasamento').map(r => ({ id: r.id, name: String(r.name || '').trim(), people: Number(r.people || 0), attending: Boolean(r.attending), message: r.message || '' })).filter(r => r.name);
     if (currentPage === 'convidados' && siteRsvps.some(r => !data.importedRsvps.includes(r.id))) render();
   }).catch(error => console.warn('Confirmações do site indisponíveis:', error.code || error));
 }

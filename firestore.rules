@@ -35,9 +35,9 @@ service cloud.firestore {
     function validOrder(d) {
       return d.keys().hasOnly(['products', 'couple', 'phone', 'email', 'cha', 'casamento', 'amount', 'txid', 'status', 'createdAt', 'termsVersion'])
         && d.keys().hasAll(['products', 'couple', 'phone', 'email', 'amount', 'txid', 'status', 'createdAt', 'termsVersion'])
-        && d.products is map && d.products.size() >= 1 && d.products.keys().hasOnly(['convite', 'lista', 'ebook', 'site', 'organizador'])
+        && d.products is map && d.products.size() >= 1 && d.products.keys().hasOnly(['convite', 'lista', 'ebook', 'site', 'organizador', 'conviteCasamento'])
         && shopModel(d.products, 'convite', 10) && shopModel(d.products, 'lista', 10) && shopModel(d.products, 'ebook', 3)
-        && shopModel(d.products, 'site', 10) && shopModel(d.products, 'organizador', 3)
+        && shopModel(d.products, 'site', 10) && shopModel(d.products, 'organizador', 3) && shopModel(d.products, 'conviteCasamento', 4)
         && shortText(d.couple, 3, 80) && shortText(d.phone, 10, 20) && shortText(d.email, 5, 120) && d.email.matches('[^@ ]+@[^@ ]+[.][^@ ]+')
         && shopEvent(d, 'cha') && shopEvent(d, 'casamento')
         && d.amount is number && d.amount >= 1 && d.amount <= 2000
@@ -101,7 +101,7 @@ service cloud.firestore {
           && request.resource.data.people is int && request.resource.data.people >= 0 && request.resource.data.people <= 20
           && request.resource.data.attending is bool
           && shortText(request.resource.data.message, 0, 500)
-          && request.resource.data.product in ['convite', 'site']
+          && request.resource.data.product in ['convite', 'site', 'conviteCasamento']
           && request.resource.data.createdAt == request.time;
         allow read, delete: if isAdmin() || isOwner(slug);
       }

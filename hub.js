@@ -10,6 +10,7 @@ const icons = {
   lista: '<rect x="4" y="9" width="16" height="11" rx="1"/><path d="M3 9h18M12 9v11M12 9c-2-4-6-4-6-1.5S10 9 12 9c2 0 6 0 6-1.5S14 5 12 9"/>',
   ebook: '<path d="M4 5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M9 7h6M9 11h6"/>',
   site: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
+  conviteCasamento: '<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',
   organizador: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M8 14h3"/>',
 };
 const icon = name => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${icons[name]}</svg>`;
@@ -40,7 +41,7 @@ function render() {
     else actions = `<a class="button button-primary button-sm" href="${esc(url)}" target="_blank" rel="noopener">Abrir</a><button class="button button-secondary button-sm" data-copy="${esc(url)}">Copiar link</button><a class="button button-secondary button-sm" href="https://wa.me/?text=${encodeURIComponent(url)}" target="_blank" rel="noopener">WhatsApp</a>`;
     return `<article class="card product-card ${paid ? '' : 'is-locked'}"><div class="product-card-head"><span class="product-icon">${icon(key)}</span><div><h3>${esc(PRODUCTS[key].name)}</h3><span class="model-tag">Modelo ${esc(model)}</span></div></div><p>${descriptions[key]}</p><div class="row-buttons">${actions}</div></article>`;
   };
-  const hasRsvp = products.some(k => ['convite', 'site'].includes(k)), hasGifts = products.includes('lista');
+  const hasRsvp = products.some(k => ['convite', 'site', 'conviteCasamento'].includes(k)), hasGifts = products.includes('lista');
   $('#page-content').innerHTML = `
     <div class="page-heading"><div><p class="eyebrow">ÁREA DO CLIENTE</p><h1>Olá, ${esc(account.couple)}.</h1><p>${paid ? 'Tudo liberado. Compartilhe os links com seus convidados.' : 'Seu pedido está aguardando a confirmação do pagamento.'}</p></div></div>
     ${!paid && account.status !== 'cancelado' ? `<section class="card pay-card">${account.pix ? `<div class="pix-qr">${qrSvg(account.pix)}</div>` : ''}<div><h2>Pagamento pendente · ${money(account.amount)}</h2><p>${account.pix ? 'Pague pelo Pix lendo o QR Code ou usando o código copia e cola. A liberação é feita assim que confirmarmos o pagamento.' : 'Combine o pagamento pelo WhatsApp. A liberação é feita assim que confirmarmos.'}</p>${account.pix ? '<button class="button button-primary" data-copy-pix>Copiar código Pix</button>' : ''}</div></section>` : ''}
@@ -48,7 +49,7 @@ function render() {
     <section class="products-grid">${products.map(card).join('')}</section>
     ${paid && (hasRsvp || hasGifts) ? `<section class="hub-panels">
       ${hasRsvp ? `<article class="card panel"><div class="panel-head"><div><h2 class="panel-title">Confirmações de presença</h2><p class="panel-subtitle">${going.reduce((n, r) => n + Number(r.people || 1), 0)} pessoas confirmadas · ${notGoing.length} não poderão ir</p></div></div>
-        <div class="hub-list">${rsvps.length ? rsvps.map(r => `<div class="hub-list-row"><div><strong>${esc(r.name)}</strong><small>${r.attending ? `Vai · ${Number(r.people || 1)} ${Number(r.people) === 1 ? 'pessoa' : 'pessoas'}` : 'Não poderá ir'} · ${r.product === 'site' ? 'Site' : 'Convite'}</small>${r.message ? `<q>${esc(r.message)}</q>` : ''}</div><small>${r.createdAt?.toDate ? r.createdAt.toDate().toLocaleDateString('pt-BR') : ''}</small></div>`).join('') : '<p class="hub-empty">Nenhuma confirmação ainda. Compartilhe o link com os convidados.</p>'}</div></article>` : ''}
+        <div class="hub-list">${rsvps.length ? rsvps.map(r => `<div class="hub-list-row"><div><strong>${esc(r.name)}</strong><small>${r.attending ? `Vai · ${Number(r.people || 1)} ${Number(r.people) === 1 ? 'pessoa' : 'pessoas'}` : 'Não poderá ir'} · ${{ site: 'Site', conviteCasamento: 'Convite do casamento' }[r.product] || 'Convite do chá'}</small>${r.message ? `<q>${esc(r.message)}</q>` : ''}</div><small>${r.createdAt?.toDate ? r.createdAt.toDate().toLocaleDateString('pt-BR') : ''}</small></div>`).join('') : '<p class="hub-empty">Nenhuma confirmação ainda. Compartilhe o link com os convidados.</p>'}</div></article>` : ''}
       ${hasGifts ? `<article class="card panel"><div class="panel-head"><div><h2 class="panel-title">Presentes escolhidos</h2><p class="panel-subtitle">${reservas.length} ${reservas.length === 1 ? 'presente escolhido' : 'presentes escolhidos'}${gifts.length ? ` de ${gifts.length}` : ''}</p></div></div>
         <div class="hub-list">${reservas.length ? reservas.map(r => `<div class="hub-list-row"><div><strong>${esc(giftName(r.id))}</strong><small>Por ${esc(r.name)}</small>${r.message ? `<q>${esc(r.message)}</q>` : ''}</div><small>${r.createdAt?.toDate ? r.createdAt.toDate().toLocaleDateString('pt-BR') : ''}</small></div>`).join('') : '<p class="hub-empty">Nenhum presente escolhido ainda.</p>'}</div></article>` : ''}
     </section>` : ''}`;
@@ -96,7 +97,7 @@ onAuthStateChanged(auth, async user => {
     render();
     if (account.status === 'pago') {
       const sorted = snap => snap.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0));
-      if (account.products.convite || account.products.site) unsubscribers.push(onSnapshot(collection(db, 'sites', account.slug, 'rsvps'), snap => { rsvps = sorted(snap); render(); }, e => console.error(e)));
+      if (account.products.convite || account.products.site || account.products.conviteCasamento) unsubscribers.push(onSnapshot(collection(db, 'sites', account.slug, 'rsvps'), snap => { rsvps = sorted(snap); render(); }, e => console.error(e)));
       if (account.products.lista) unsubscribers.push(onSnapshot(collection(db, 'sites', account.slug, 'reservas'), snap => { reservas = sorted(snap); render(); }, e => console.error(e)));
     }
   } catch (error) {

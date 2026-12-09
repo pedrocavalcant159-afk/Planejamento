@@ -9,8 +9,11 @@ Site estático (HTML, CSS e JavaScript) conectado ao Firebase Authentication e a
 | Convite virtual interativo de chá de panela | `convite.html?c=<link>` | Chá de panela |
 | Lista de presentes de chá de panela | `lista.html?c=<link>` | Chá de panela |
 | Ebook PDF chá de panela | baixado na área do cliente | Chá de panela |
+| Convite de casamento | `casamento.html?c=<link>` | Casamento |
 | Site de casamento | `site.html?c=<link>` | Casamento |
 | Organizador de casamento | `index.html` (com login) | Casamento |
+
+Modelos do convite de casamento (`WEDDING_MODELS`, cada um com layout próprio e sem desenhos de rosto): **Editorial** (capa de revista), **Floral** (aquarela), **Minimalista** (monograma) e **Passagem** (cartão de embarque). `&para=Nome` no link mostra o nome do convidado na abertura; `#rsvp` ou `#local` no fim do link pula a abertura. Usa os textos de "Convite de casamento" e, do site, o versículo, as informações e o Pix.
 
 Modelos do convite, da lista e do site: **Terracota**, **Figurinha**, **Elegante** e **Oliva**, cada um com layout próprio, e as variações de cor **Bordô**, **Clássico** e **Noite** (layout Elegante), **Azul Vintage** e **Lavanda** (layout Oliva) e **Rosé** (layout Terracota) (`TEMPLATES` em `lib/catalog.js`). Uma variação usa o layout do modelo `base` com as cores e letras de `lib/variants.css`: a página recebe `<html data-model="<layout>" data-variant="<modelo>">`. Para criar outra, copie um bloco de `lib/variants.css`, troque as cores e cadastre o número em `TEMPLATES`; se passar de 10 modelos, suba também o limite de `shopModel` em `firestore.rules`. O ebook e o organizador continuam com Jardim, Rosé e Gala (`MODELS`).
 

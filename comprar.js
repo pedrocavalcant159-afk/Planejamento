@@ -21,11 +21,12 @@ const $ = (s, root = document) => root.querySelector(s);
 const DESCRIPTIONS = {
   convite: 'Convite do chá de panela para enviar por link, com confirmação de presença.',
   lista: 'Lista de presentes do chá: o convidado escolhe e a lista se atualiza sozinha.',
+  conviteCasamento: 'Convite do casamento para enviar por link, com abertura animada e confirmação de presença.',
   ebook: 'Brincadeiras, checklists e cartelas personalizadas para imprimir.',
   site: 'Página do casamento com contagem regressiva, local e confirmação de presença.',
   organizador: 'Convidados, financeiro, fornecedores, cronograma e checklist do casamento.',
 };
-const PREVIEW = { convite: 'convite.html', lista: 'lista.html', site: 'site.html' };
+const PREVIEW = { convite: 'convite.html', lista: 'lista.html', site: 'site.html', conviteCasamento: 'casamento.html' };
 
 let shop = { prices: {}, pixKey: '', pixName: '', pixCity: '' };
 let cart = {}; // { produto: modelo }

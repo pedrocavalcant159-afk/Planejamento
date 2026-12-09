@@ -2,7 +2,7 @@ import { initializeApp } from 'https://www.gstatic.com/firebasejs/12.19.0/fireba
 import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged, createUserWithEmailAndPassword, updatePassword, deleteUser } from 'https://www.gstatic.com/firebasejs/12.19.0/firebase-auth.js';
 import { doc, getDoc, getDocs, setDoc, deleteDoc, collection, onSnapshot, writeBatch, serverTimestamp, query, orderBy, limit } from 'https://www.gstatic.com/firebasejs/12.19.0/firebase-firestore.js';
 import { auth, db, firebaseConfig, isAdmin, loginToEmail } from './lib/firebase.js';
-import { PRODUCTS, PRODUCT_KEYS, TEMPLATES, STATUS, slugify, money, dateLong, esc, productLink, modelsFor, modelName } from './lib/catalog.js';
+import { PRODUCTS, PRODUCT_KEYS, STATUS, slugify, money, dateLong, esc, productLink, modelsFor, modelName } from './lib/catalog.js';
 import { pixPayload, qrSvg } from './lib/pix.js';
 import { PHOTO_SLOTS, CUSTOM_GROUPS } from './lib/content.js';
 
@@ -579,7 +579,7 @@ function openCustomize(uid, tab = 'fotos') {
   if (!c) return;
   const saved = c.custom || {};
   const has = event => Object.keys(c.products || {}).some(k => PRODUCTS[k]?.templates && PRODUCTS[k].event === event);
-  const groups = CUSTOM_GROUPS.filter(g => g.title.startsWith('Site') ? has('casamento') : g.title.startsWith('Chá') ? has('cha') : true);
+  const groups = CUSTOM_GROUPS.filter(g => g.title.startsWith('Convite de casamento') ? Boolean(c.products?.conviteCasamento) : g.title.startsWith('Site') ? has('casamento') : g.title.startsWith('Chá') ? has('cha') : true);
   const listRow = (f, row = {}) => `<div class="custom-row">${f.columns.map(([key, label, ph]) => `<input data-col="${key}" aria-label="${esc(label)}" placeholder="${esc(ph)}" value="${esc(row[key] || '')}">`).join('')}<button type="button" class="icon-button" data-remove-row aria-label="Remover linha">×</button></div>`;
   const colorRow = value => `<div class="custom-color"><input type="color" value="${esc(value)}" aria-label="Cor"><button type="button" class="icon-button" data-remove-row aria-label="Remover cor">×</button></div>`;
   const fieldHtml = f => {
@@ -687,18 +687,21 @@ function openCustomize(uid, tab = 'fotos') {
 
 /* ---------- Visualizar templates ---------- */
 // Prévia de cada modelo com o casal de exemplo de lib/demo.js (nada é gravado no Firebase).
-const TEMPLATE_PAGES = [['convite', 'Convite do chá'], ['lista', 'Lista de presentes'], ['site', 'Site de casamento']];
+const TEMPLATE_PAGES = [['convite', 'Convite do chá'], ['lista', 'Lista de presentes'], ['site', 'Site de casamento'], ['casamento', 'Convite do casamento']];
+const PAGE_PRODUCT = { convite: 'convite', lista: 'lista', site: 'site', casamento: 'conviteCasamento' };
 function openTemplates(page = 'convite', model = 1, photos = true) {
+  const models = modelsFor(PAGE_PRODUCT[page]);
+  if (!models[model]) model = 1;
   const url = `${page}.html?c=demo&m=${model}${photos ? '' : '&fotos=0'}`;
   const tabs = (items, attr, current) => `<div class="custom-tabs" role="tablist">${items.map(([value, label]) => `<button type="button" role="tab" data-${attr}="${value}" aria-selected="${String(value) === String(current)}">${esc(label)}</button>`).join('')}</div>`;
   const modal = openModal(`<div class="modal-pad">${modalHead('TEMPLATES', 'Visualizar modelos')}
     <div class="tpl-controls">
       ${tabs(TEMPLATE_PAGES, 'tpl-page', page)}
-      ${tabs(Object.entries(TEMPLATES).map(([n, m]) => [n, m.name]), 'tpl-model', model)}
+      ${tabs(Object.entries(models).map(([n, m]) => [n, m.name]), 'tpl-model', model)}
       <label class="tpl-toggle"><input type="checkbox" data-tpl-photos ${photos ? 'checked' : ''}> Com fotos e textos de exemplo</label>
     </div>
-    <p class="field-hint">${esc(TEMPLATES[model].description)}. Casal de exemplo: confirmações e reservas feitas aqui não são gravadas.</p>
-    <div class="tpl-stage"><div class="tpl-phone"><iframe src="${esc(url)}" title="Prévia: ${esc(TEMPLATES[model].name)}"></iframe></div></div>
+    <p class="field-hint">${esc(models[model].description)}. Casal de exemplo: confirmações e reservas feitas aqui não são gravadas.</p>
+    <div class="tpl-stage"><div class="tpl-phone"><iframe src="${esc(url)}" title="Prévia: ${esc(models[model].name)}"></iframe></div></div>
     <div class="modal-actions"><a class="button button-secondary" href="${esc(url)}" target="_blank" rel="noopener">Abrir em nova aba</a><button type="button" class="button button-primary" data-close>Fechar</button></div></div>`);
   modal.querySelectorAll('[data-tpl-page]').forEach(b => b.addEventListener('click', () => openTemplates(b.dataset.tplPage, model, photos)));
   modal.querySelectorAll('[data-tpl-model]').forEach(b => b.addEventListener('click', () => openTemplates(page, Number(b.dataset.tplModel), photos)));
