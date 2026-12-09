@@ -3,7 +3,7 @@
 import { PRODUCTS, TEMPLATES, money, esc } from './lib/catalog.js';
 
 // WhatsApp de atendimento: só números, com DDD (ex.: '27999998888').
-const WHATSAPP = '';
+const WHATSAPP = '27996588687';
 const FIRESTORE_LOJA = 'https://firestore.googleapis.com/v1/projects/plancasa-d6785/databases/(default)/documents/public/loja';
 
 const INFO = {
