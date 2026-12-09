@@ -3,92 +3,104 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#f6f3ec" />
+    <meta name="theme-color" content="#2f3613" />
     <title>Entre Nós · Convites e sites para casamento</title>
-    <meta name="description" content="Convite virtual interativo, site de casamento, lista de presentes e organizador. Modelos prontos ou criação do zero com a identidade de vocês." />
+    <meta name="description" content="Convite virtual interativo, site de casamento com confirmação de presença, lista de presentes e organizador. Modelos prontos ou criação do zero." />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Entre Nós · Convites e sites para casamento" />
-    <meta property="og:description" content="Convite virtual interativo, site de casamento, lista de presentes e organizador. Veja os modelos e os preços." />
+    <meta property="og:description" content="Convite interativo, site de casamento, lista de presentes e organizador. Veja os modelos e os preços." />
+    <meta property="og:image" content="https://pedrocavalcant159-afk.github.io/Planejamento/img/servicos/site-2.webp" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; connect-src https://firestore.googleapis.com; frame-src 'self'; img-src 'self' data:; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; object-src 'none'; base-uri 'self'; form-action 'none'" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="servicos.css" />
     <script type="module" src="servicos.js"></script>
   </head>
   <body>
-    <header class="sv-hero">
-      <div class="sv-logo" aria-hidden="true"><svg viewBox="0 0 32 32"><circle cx="12" cy="18" r="7.5"/><circle cx="20" cy="18" r="7.5"/><path d="m16 4 2.4 3.2L16 10.4l-2.4-3.2z"/></svg></div>
-      <p class="sv-brand">entre nós</p>
-      <h1>Convites e sites para o seu casamento</h1>
-      <p class="sv-bio">Faço os detalhes digitais do casamento e do chá de panela: convite interativo, site com confirmação de presença, lista de presentes e organizador. Tudo bonito, fácil de usar e com preço acessível.</p>
-      <div class="sv-hero-actions">
-        <a class="sv-btn sv-btn-wa" data-wa="Oi! Vi seus serviços de casamento e queria saber mais." href="#contato"><span class="sv-wa-ic" aria-hidden="true"></span>Falar no WhatsApp</a>
-        <a class="sv-btn sv-btn-ghost" href="#servicos">Ver modelos e preços</a>
-      </div>
-      <nav class="sv-chips" aria-label="Serviços">
-        <a href="#convite">Convite</a><a href="#site">Site</a><a href="#lista">Lista de presentes</a><a href="#organizador">Organizador</a><a href="#ebook">Ebook</a><a href="#do-zero">Do zero</a>
+    <div class="sv-announce">Atendimento pelo WhatsApp <span aria-hidden="true">✦</span> Pagamento por Pix <span aria-hidden="true">✦</span> Link pronto para mandar aos convidados</div>
+
+    <header class="sv-top">
+      <a class="sv-brand" href="#topo" aria-label="Entre Nós, início">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="12" cy="18" r="7.5"/><circle cx="20" cy="18" r="7.5"/><path d="m16 4 2.4 3.2L16 10.4l-2.4-3.2z"/></svg>
+        <span>entre nós</span>
+      </a>
+      <nav class="sv-nav" aria-label="Menu">
+        <a href="#loja">Loja</a><a href="#do-zero">Criação do zero</a><a href="#como">Como funciona</a>
       </nav>
+      <a class="sv-top-wa" data-wa="Oi! Vi seus serviços de casamento e queria saber mais." href="#contato" aria-label="Falar no WhatsApp"><span class="sv-wa-ic" aria-hidden="true"></span><span class="sv-top-wa-text">WhatsApp</span></a>
     </header>
 
+    <section class="sv-hero" id="topo">
+      <div class="sv-hero-text">
+        <p class="sv-eyebrow">Convites e sites de casamento</p>
+        <h1>Convites que <em>encantam</em> e cabem no <em>orçamento</em></h1>
+        <p class="sv-hero-sub">Convite interativo, site com confirmação de presença e lista de presentes. É só mandar o link no WhatsApp dos convidados.</p>
+        <div class="sv-hero-actions">
+          <a class="sv-btn sv-btn-dark" href="#loja">Ver modelos</a>
+          <a class="sv-btn sv-btn-line" href="#do-zero">Quero um do zero</a>
+        </div>
+      </div>
+      <div class="sv-hero-art" aria-hidden="true">
+        <div class="sv-phone sv-phone-back sv-phone-l"><img src="img/servicos/convite-3.webp" alt="" /></div>
+        <div class="sv-phone sv-phone-front"><img src="img/servicos/site-2.webp" alt="" /></div>
+        <div class="sv-phone sv-phone-back sv-phone-r"><img src="img/servicos/site-4.webp" alt="" /></div>
+      </div>
+    </section>
+
     <main>
-      <section class="sv-section" aria-labelledby="jeitos">
-        <p class="sv-eyebrow">Dois jeitos de fazer</p>
-        <h2 id="jeitos">Você escolhe quanto quer personalizar</h2>
-        <div class="sv-tiers">
-          <article class="sv-tier">
-            <span class="sv-tier-tag">Mais rápido</span>
-            <h3>Modelo pronto, com a cara de vocês</h3>
-            <p>Escolha um dos estilos abaixo. Eu coloco os nomes, a data, o local, as fotos, as cores e os textos de vocês.</p>
-            <ul>
-              <li>4 estilos diferentes para escolher</li>
-              <li>Fotos, paleta de cores e textos de vocês</li>
-              <li>Pagamento por Pix, link pronto para mandar</li>
-            </ul>
-            <p class="sv-tier-price">Preços na tabela abaixo</p>
-          </article>
-          <article class="sv-tier sv-tier-dark" id="do-zero">
-            <span class="sv-tier-tag">Exclusivo</span>
-            <h3>Criado do zero, junto com vocês</h3>
-            <p>Para quem quer uma identidade só sua: cores, letras, desenhos e o jeito de abrir o convite pensados do começo, a partir do que vocês imaginam.</p>
-            <ul>
-              <li>Convite de casamento, noivado, chá bar ou chá de panela</li>
-              <li>Monograma e identidade visual do casal</li>
-              <li>Combina com o site e a lista de presentes</li>
-            </ul>
-            <a class="sv-btn sv-btn-light" data-wa="Oi! Queria um convite criado do zero, com a nossa identidade. Pode me passar um orçamento?" href="#contato">Pedir orçamento</a>
-          </article>
+      <section class="sv-shop" id="loja" aria-labelledby="loja-titulo">
+        <div class="sv-shop-head">
+          <h2 id="loja-titulo">Encontre o seu <em>estilo</em></h2>
+          <p>Toque em um modelo para ver funcionando.</p>
+        </div>
+        <div class="sv-filters" role="tablist" aria-label="Categorias">
+          <button type="button" role="tab" data-filter="todos" aria-selected="true">Todos</button>
+          <button type="button" role="tab" data-filter="convite" aria-selected="false">Convites</button>
+          <button type="button" role="tab" data-filter="site" aria-selected="false">Sites de casamento</button>
+          <button type="button" role="tab" data-filter="lista" aria-selected="false">Lista de presentes</button>
+          <button type="button" role="tab" data-filter="extra" aria-selected="false">Planejamento</button>
+        </div>
+        <div class="sv-grid" id="sv-grid"></div>
+      </section>
+
+      <section class="sv-custom" id="do-zero" aria-labelledby="zero-titulo">
+        <div>
+          <p class="sv-eyebrow">Criação do zero</p>
+          <h2 id="zero-titulo">Um convite <em>só de vocês</em></h2>
+          <p>Cores, letras, desenhos e o jeito de abrir o convite pensados do começo, a partir do que vocês imaginam. Serve para casamento, noivado, chá bar ou chá de panela, e combina com o site e a lista de presentes.</p>
+          <ul>
+            <li>Monograma e identidade visual do casal</li>
+            <li>Ajustes até ficar do jeito que vocês sonharam</li>
+            <li>Site e lista de presentes no mesmo estilo</li>
+          </ul>
+          <a class="sv-btn sv-btn-light" data-wa="Oi! Queria um convite criado do zero, com a nossa identidade. Pode me passar um orçamento?" href="#contato">Pedir orçamento</a>
         </div>
       </section>
 
-      <section class="sv-section" id="servicos" aria-labelledby="servicos-titulo">
-        <p class="sv-eyebrow">Serviços</p>
-        <h2 id="servicos-titulo">Toque nos estilos para ver cada modelo funcionando</h2>
-        <p class="sv-lead">As prévias são de um casal de exemplo. Pode clicar, abrir o convite e testar à vontade.</p>
-        <div id="sv-products" class="sv-products"></div>
-      </section>
-
-      <section class="sv-section" aria-labelledby="como">
-        <p class="sv-eyebrow">Como funciona</p>
-        <h2 id="como">Do primeiro oi ao link pronto</h2>
-        <ol class="sv-steps">
-          <li><b>Escolha</b> o serviço e o estilo (ou peça um do zero).</li>
-          <li><b>Mande</b> os nomes, a data, o local e as fotos pelo WhatsApp.</li>
-          <li><b>Pague</b> por Pix, direto no app do seu banco.</li>
-          <li><b>Receba</b> o link pronto para mandar aos convidados e uma área só de vocês para ver as confirmações.</li>
+      <section class="sv-how" id="como" aria-labelledby="como-titulo">
+        <h2 id="como-titulo">Como <em>funciona</em></h2>
+        <ol>
+          <li><b>Escolha</b><span>o modelo e o estilo, ou peça um do zero.</span></li>
+          <li><b>Mande</b><span>nomes, data, local e fotos pelo WhatsApp.</span></li>
+          <li><b>Pague</b><span>por Pix, direto no app do seu banco.</span></li>
+          <li><b>Receba</b><span>o link pronto e uma área para ver as confirmações.</span></li>
         </ol>
       </section>
 
       <section class="sv-final" id="contato" aria-labelledby="contato-titulo">
-        <h2 id="contato-titulo">Vamos fazer o de vocês?</h2>
-        <p>Me chama no WhatsApp e conta como imagina o seu convite. Eu respondo rapidinho.</p>
+        <h2 id="contato-titulo">Vamos fazer o <em>de vocês</em>?</h2>
+        <p>Me chama no WhatsApp e conta como imagina o seu convite.</p>
         <a class="sv-btn sv-btn-wa" data-wa="Oi! Vi seus serviços de casamento e queria saber mais." href="#contato"><span class="sv-wa-ic" aria-hidden="true"></span>Falar no WhatsApp</a>
-        <a class="sv-link" href="comprar.html">Prefere comprar direto pelo site? Clique aqui</a>
       </section>
     </main>
 
-    <footer class="sv-foot">entre nós · produtos digitais para casamento</footer>
-    <a class="sv-float sv-btn-wa" data-wa="Oi! Vi seus serviços de casamento e queria saber mais." href="#contato" aria-label="Falar no WhatsApp"><span class="sv-wa-ic" aria-hidden="true"></span></a>
+    <footer class="sv-foot">
+      <a class="sv-brand" href="#topo"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="12" cy="18" r="7.5"/><circle cx="20" cy="18" r="7.5"/><path d="m16 4 2.4 3.2L16 10.4l-2.4-3.2z"/></svg><span>entre nós</span></a>
+      <nav aria-label="Rodapé"><a href="#loja">Loja</a><a href="#do-zero">Criação do zero</a><a href="comprar.html">Comprar pelo site</a><a href="cliente.html">Já comprei</a></nav>
+    </footer>
+
+    <dialog class="sv-dialog" id="sv-dialog" aria-labelledby="sv-d-title"></dialog>
   </body>
 </html>
